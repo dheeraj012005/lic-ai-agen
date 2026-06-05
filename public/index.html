@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIC AI Agent Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">AI</div>
+        <div>
+          <h1>LIC Mitra AI</h1>
+          <p>Twilio + DeepSeek</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#leadForm">Add Lead</a>
+        <a href="#leads">Leads</a>
+        <a href="#calls">Calls</a>
+      </nav>
+      <div class="authBox">
+        <label>Admin Password</label>
+        <input id="adminPassword" type="password" placeholder="ADMIN_PASSWORD" />
+        <button onclick="savePassword()">Save</button>
+        <small>Password stays only in this browser.</small>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero" id="dashboard">
+        <div>
+          <p class="eyebrow">Hinglish Voice Calling Agent</p>
+          <h2>Monitor leads, calls, transcripts, and customer interest</h2>
+          <p class="muted">Add customer leads, start real Twilio calls, and let DeepSeek handle Hinglish conversation.</p>
+        </div>
+        <button class="primary" onclick="refreshAll()">Refresh Dashboard</button>
+      </section>
+
+      <section class="stats">
+        <div class="card"><span id="leadCount">0</span><p>Total Leads</p></div>
+        <div class="card"><span id="callCount">0</span><p>Total Calls</p></div>
+        <div class="card"><span id="hotLeadCount">0</span><p>Hot Leads</p></div>
+        <div class="card"><span id="callbackCount">0</span><p>Callbacks</p></div>
+      </section>
+
+      <section class="grid2">
+        <div class="panel" id="leadForm">
+          <div class="panelHeader">
+            <h3>Add New Lead</h3>
+            <p>Customer details for LIC calling</p>
+          </div>
+          <div class="formGrid">
+            <input id="name" placeholder="Customer Name" />
+            <input id="phone" placeholder="Phone with country code, e.g. +91XXXXXXXXXX" />
+            <input id="city" placeholder="City" />
+            <input id="source" placeholder="Source e.g. Facebook, Manual, Website" />
+            <textarea id="note" placeholder="Note / requirement"></textarea>
+          </div>
+          <button class="primary" onclick="addLead()">Add Lead</button>
+        </div>
+
+        <div class="panel">
+          <div class="panelHeader">
+            <h3>Direct Call</h3>
+            <p>Call any consented customer number</p>
+          </div>
+          <input id="directPhone" placeholder="+91XXXXXXXXXX" />
+          <button onclick="startDirectCall()">Start Direct AI Call</button>
+          <p class="warning">Use only for customers who gave permission to receive calls.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="leads">
+        <div class="panelHeader row">
+          <div>
+            <h3>Leads</h3>
+            <p>Lead status updates after calls</p>
+          </div>
+        </div>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th><th>Phone</th><th>City</th><th>Status</th><th>Goal</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="leadRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="calls">
+        <div class="panelHeader">
+          <h3>Call Logs</h3>
+          <p>Click summarize after call to update lead status</p>
+        </div>
+        <div id="callRows" class="callList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/script.js"></script>
+</body>
+</html>

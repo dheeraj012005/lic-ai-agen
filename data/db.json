@@ -1,0 +1,10 @@
+{
+  "leads": [],
+  "calls": [],
+  "settings": {
+    "agentName": "LIC Mitra AI",
+    "language": "Hinglish",
+    "humanAgentPhone": "",
+    "defaultCampaign": "LIC Policy Guidance"
+  }
+}
